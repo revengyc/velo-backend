@@ -49,3 +49,9 @@ npm start
 Swagger UI: `http://localhost:5000/api/docs`  
 Live health: `http://localhost:5000/health/live`  
 Ready health: `http://localhost:5000/health/ready`
+
+For deployments where the frontend and API use different sites (for example, Vercel and
+Render-hosted domains), set `NODE_ENV=production` and set `CORS_ORIGIN` to the exact frontend
+origin, including `https://` and without a trailing slash or path. Production auth cookies use
+`SameSite=None; Secure` so browsers can send them with credentialed cross-site API requests.
+The frontend API client must use `withCredentials: true`.
