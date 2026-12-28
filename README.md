@@ -55,3 +55,8 @@ Render-hosted domains), set `NODE_ENV=production` and set `CORS_ORIGIN` to the e
 origin, including `https://` and without a trailing slash or path. Production auth cookies use
 `SameSite=None; Secure` so browsers can send them with credentialed cross-site API requests.
 The frontend API client must use `withCredentials: true`.
+
+On Render, ensure the build installs development dependencies before compiling TypeScript. With
+`backend` configured as the service root directory, use `npm ci --include=dev && npm run build`
+as the build command and `npm start` as the start command. Keep `NODE_ENV=production`; the explicit
+`--include=dev` flag ensures TypeScript and its declaration packages are installed during builds.

@@ -1,0 +1,37 @@
+name: Github Actions basics
+
+# Event
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  basics-01:
+    name: Show basic workflow terminology
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print project and event information
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Event type: ${{ github.event_name }}"
+          echo "Branch/ref: ${{ github.ref_name }}"
+          echo "Runner operating system: $RUNNER_OS"
+
+  eslint:
+    name: Run ESLint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run ESLint
+        run: |
+          npx eslint .
